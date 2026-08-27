@@ -1,12 +1,12 @@
-from flask import Flask, jsonify
-from app import db
+from flask import Blueprint, jsonify
+from app.models import db
 
-app = Flask(__name__)
+healthz_bp = Blueprint('healthz', __name__)
 
-@app.route('/healthz', methods=['GET'])
+@healthz_bp.route('/healthz', methods=['GET'])
 def healthz():
     try:
-        db.session.execute("SELECT 1")
-        return jsonify({'status': 'UP'}), 200
+        db.session.execute('SELECT 1')
+        return jsonify({'status': 'healthy', 'database': 'connected'}), 200
     except Exception as e:
-        return jsonify({'status': 'DOWN', 'error': str(e)}), 500
+        return jsonify({'status': 'unhealthy', 'error': str(e)}), 500
