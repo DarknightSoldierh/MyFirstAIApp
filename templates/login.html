@@ -1,75 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Private Journal - Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #121214;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #e1e1e6;
-        }
-        .login-card {
-            background: #202024;
-            padding: 2.5rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            width: 100%;
-            max-width: 360px;
-            text-align: center;
-        }
-        h2 { margin-bottom: 1.5rem; color: #fff; }
-        .input-group { margin-bottom: 1.25rem; text-align: left; }
-        label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; color: #a8a8b3; }
-        input {
-            width: 100%;
-            padding: 0.75rem;
-            background: #121214;
-            border: 1px solid #29292e;
-            border-radius: 4px;
-            color: #fff;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-        input:focus { border-color: #8257e5; outline: none; }
-        button {
-            width: 100%;
-            padding: 0.75rem;
-            background: #8257e5;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 1rem;
-            transition: background 0.2s;
-        }
-        button:hover { background: #9466ff; }
-        .error { color: #f75a68; font-size: 0.875rem; margin-top: 1rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Journal - Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    <div class="login-card">
-        <h2>🔒 Private Journal</h2>
-        <form action="/login" method="POST">
-            <div class="input-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" required autocomplete="off">
-            </div>
-            <div class="input-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <button type="submit">Unlock Vault</button>
-        </form>
-    </div>
+<div class="glass-card">
+<span class="emoji-lock">🔒</span>
+<h2>Private Journal</h2>
+<form action="{{ url_for('auth.login') }}" method="POST">
+<div class="input-group">
+<label for="username">Username</label>
+<input type="text" id="username" name="username" required autocomplete="off">
+</div>
+<div class="input-group">
+<label for="password">Password</label>
+<input type="password" id="password" name="password" required>
+</div>
+<button type="submit">Unlock Vault</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="link-row">
+<a href="{{ url_for('auth.register') }}">Need an account? Register</a>
+</div>
+</div>
 </body>
 </html>
